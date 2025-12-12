@@ -1,0 +1,6 @@
+# Cron config: run the generate_and_log_totp script every minute as root
+# It `cd`s into /opt/app so that imports (from the `app` package) resolve
+# and appends output to /cron/last_code.txt (makes failures visible in that file).
+# Must use LF line endings
+# Example: every minute, run from /opt/app and append output+errors to /cron/last_code.txt
+* * * * * root cd /opt/app && /usr/local/bin/python cron/generate_and_log_totp.py >> /cron/last_code.txt 2>&1
